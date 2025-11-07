@@ -50,6 +50,9 @@ from .warehouse.schema import (
 from .webhook.schema import WebhookMutations, WebhookQueries
 from .webhook.subscription_types import WEBHOOK_TYPES_MAP, Subscription
 
+# Live Stream imports
+from saleor.live_stream.graphql import LiveStreamQueries, LiveStreamMutations
+
 API_PATH = SimpleLazyObject(lambda: reverse("api"))
 
 
@@ -64,6 +67,7 @@ class Query(
     DiscountQueries,
     PluginsQueries,
     GiftCardQueries,
+    LiveStreamQueries,
     MenuQueries,
     OrderQueries,
     PageQueries,
@@ -90,6 +94,7 @@ class Mutation(
     CsvMutations,
     DiscountMutations,
     ExternalNotificationMutations,
+    LiveStreamMutations,
     PluginsMutations,
     GiftCardMutations,
     InvoiceMutations,

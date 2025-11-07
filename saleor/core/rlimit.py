@@ -1,8 +1,12 @@
-import resource
-
+import os
 from django.core.exceptions import ImproperlyConfigured
 
-RLIMIT_TYPE = resource.RLIMIT_DATA
+# Check if we're on a Unix system
+is_unix = os.name == 'posix'
+
+if is_unix:
+    import resource
+    RLIMIT_TYPE = resource.RLIMIT_DATA
 
 
 def is_soft_limit_set_without_hard_limit(soft_limit_in_MB, hard_limit_in_MB):

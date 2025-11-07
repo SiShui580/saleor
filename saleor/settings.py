@@ -317,6 +317,7 @@ INSTALLED_APPS = [
     "saleor.app",
     "saleor.thumbnail",
     "saleor.schedulers",
+    "saleor.live_stream",
     # External apps
     "django_measurement",
     "mptt",
