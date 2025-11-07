@@ -1,8 +1,14 @@
-import resource
-
+import sys
 from django.core.exceptions import ImproperlyConfigured
 
-RLIMIT_TYPE = resource.RLIMIT_DATA
+# resource module is only available on Unix systems
+if sys.platform != 'win32':
+    import resource
+    RLIMIT_TYPE = resource.RLIMIT_DATA
+else:
+    # On Windows, we'll just do nothing
+    resource = None
+    RLIMIT_TYPE = None
 
 
 def is_soft_limit_set_without_hard_limit(soft_limit_in_MB, hard_limit_in_MB):
@@ -22,6 +28,10 @@ def validate_and_set_rlimit(soft_limit_in_MB, hard_limit_in_MB):
     the function sets the limits to infinity (no limit).
     If the soft limit is reached, the process will raise a `MemoryError`.
     """
+    
+    # On Windows, do nothing since resource module is not available
+    if sys.platform == 'win32':
+        return
 
     try:
         soft_limit_in_MB = int(soft_limit_in_MB) if soft_limit_in_MB else None
